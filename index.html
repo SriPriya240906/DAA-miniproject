@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Airline Route Optimization</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <span class="icon">✈️</span>
+        <h1>Airline Route Optimization</h1>
+        <p class="subtitle">Find the shortest cost routes using Dijkstra's Algorithm</p>
+      </div>
+
+      <div class="form-group">
+        <label for="numAirports">Number of Airports <span class="hint">(max 10)</span></label>
+        <input
+          type="number"
+          id="numAirports"
+          min="2"
+          max="10"
+          placeholder="e.g. 4"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="matrix">
+          Cost Adjacency Matrix
+          <span class="hint">— one row per line, values separated by spaces. Use 0 for no direct route.</span>
+        </label>
+        <textarea
+          id="matrix"
+          rows="6"
+          placeholder="e.g. for 4 airports:&#10;0 10 0 30&#10;10 0 50 0&#10;0 50 0 20&#10;30 0 20 0"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="source">Source Airport <span class="hint">(0-indexed)</span></label>
+        <input
+          type="number"
+          id="source"
+          min="0"
+          placeholder="e.g. 0"
+        />
+      </div>
+
+      <div id="errorMsg" class="error hidden"></div>
+
+      <button id="findBtn" onclick="findRoutes()">
+        <span id="btnText">Find Shortest Routes</span>
+        <span id="btnLoader" class="loader hidden"></span>
+      </button>
+
+      <div id="results" class="results hidden">
+        <h2>Shortest Route Costs from Airport <span id="srcLabel"></span></h2>
+        <div id="resultList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
